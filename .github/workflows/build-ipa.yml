@@ -1,0 +1,43 @@
+name: Gerar IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Gerar o projeto Xcode
+        run: xcodegen generate
+
+      - name: Compilar (sem assinatura)
+        run: |
+          xcodebuild \
+            -project Baixador.xcodeproj \
+            -scheme Baixador \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Montar o .ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Baixador.app Payload/
+          zip -qr Baixador.ipa Payload
+
+      - name: Guardar o .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Baixador-ipa
+          path: Baixador.ipa
