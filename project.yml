@@ -1,0 +1,26 @@
+name: Baixador
+options:
+  bundleIdPrefix: com.exemplo
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Baixador:
+    type: application
+    platform: iOS
+    sources:
+      - Baixador
+    info:
+      path: Baixador/Info.plist
+      properties:
+        CFBundleDisplayName: Baixador
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSPhotoLibraryAddUsageDescription: Para salvar na sua galeria os vídeos que você baixar.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.exemplo.baixador
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
